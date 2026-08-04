@@ -9,7 +9,10 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "prepare": "husky",
-        "commit": "cz"
+        "commit": "cz",
+        "test": "vitest",
+        "test:run": "vitest run",
+        "test:coverage": "vitest --coverage"
     },
     "devDependencies": {
         "@commitlint/cli": "^21.2.1",
@@ -19,6 +22,7 @@
         "@eslint/json": "^2.0.1",
         "@eslint/markdown": "^8.0.3",
         "@types/bun": "latest",
+        "@vitest/coverage-v8": "^4.1.10",
         "commitizen": "^4.3.2",
         "cz-git": "^1.13.1",
         "eslint": "^10.8.0",
@@ -28,7 +32,8 @@
         "jiti": "^2.7.0",
         "lint-staged": "^17.3.0",
         "prettier": "3.9.6",
-        "typescript-eslint": "^8.66.0"
+        "typescript-eslint": "^8.66.0",
+        "vitest": "^4.1.10"
     },
     "peerDependencies": {
         "typescript": "^5"
