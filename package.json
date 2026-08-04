@@ -3,6 +3,7 @@
     "module": "index.ts",
     "type": "module",
     "private": true,
+    "license": "MIT",
     "scripts": {
         "lint": "eslint --ext .ts,.js,.json,.md .",
         "lint:fix": "eslint --fix --ext .ts,.js,.json,.md .",
