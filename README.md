@@ -1,15 +1,15 @@
-# flx
+# FLX
 
-To install dependencies:
+> A fast and extensible automation flow engine.
 
-```bash
-bun install
-```
+![CI](https://github.com/orangecatprog/flx/actions/workflows/ci.yml/badge.svg?branch=main)
+![CodeQL](https://github.com/orangecatprog/flx/actions/workflows/codeql.yml/badge.svg)
+![License](https://img.shields.io/github/license/orangecatprog/flx)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
 
-To run:
+## What is FLX?
 
-```bash
-bun run index.ts
-```
+> Pronounced "flex".
 
-This project was created using `bun init` in bun v1.3.14. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+FLX is a fast and extensible automation flow engine.
+It's designed to be easy to use, with a basic syntax similar to GitHub Workflows.
