@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a problem or unexpected behavior
+title: "[Bug]: "
+labels:
+    - bug
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thanks for reporting a bug! Please provide as much information as possible.
+
+    - type: input
+      id: version
+      attributes:
+          label: Version
+          description: What version of FLX are you using?
+          placeholder: "v0.1.0"
+      validations:
+          required: true
+
+    - type: textarea
+      id: description
+      attributes:
+          label: Description
+          description: Describe the bug.
+          placeholder: What happened?
+      validations:
+          required: true
+
+    - type: textarea
+      id: reproduce
+      attributes:
+          label: Steps to reproduce
+          description: How can we reproduce it?
+          placeholder: |
+              1. Run command...
+              2. Create file...
+              3. See error...
+      validations:
+          required: true
+
+    - type: textarea
+      id: expected
+      attributes:
+          label: Expected behavior
+          description: What did you expect to happen?
+      validations:
+          required: true
+
+    - type: textarea
+      id: logs
+      attributes:
+          label: Logs
+          description: Add relevant logs or errors.
+          render: shell
