@@ -1,0 +1,33 @@
+{
+    "compilerOptions": {
+        "rootDir": "./src",
+        "outDir": "./dist",
+
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "target": "ESNext",
+
+        "types": ["bun"],
+
+        "sourceMap": true,
+        "declaration": true,
+        "declarationMap": true,
+
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+
+        "noImplicitReturns": true,
+        "noImplicitOverride": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+
+        "verbatimModuleSyntax": true,
+        "isolatedModules": true,
+        "noUncheckedSideEffectImports": true,
+        "moduleDetection": "force",
+
+        "skipLibCheck": true
+    },
+    "include": ["src", "tests"]
+}
