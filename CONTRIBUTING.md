@@ -126,6 +126,8 @@ FLX follows these rules:
 - Keep modules small.
 - Add tests for business logic.
 
+For detailed architecture information, see [docs/architecture.md](docs/architecture.md).
+
 ---
 
 ## Questions

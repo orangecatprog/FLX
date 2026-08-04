@@ -1,121 +1,107 @@
-# AGENTS.md
+# AGENTS: FLX
 
-This document provides instructions for AI coding agents working on the FLX repository.
+## Purpose
 
-## Project Overview
-
-FLX is a fast, extensible automation flow engine written in TypeScript and powered by Bun.
-
-The project focuses on simplicity, maintainability, performance, and developer experience.
+FLX is a fast and extensible automation flow engine. It uses a YAML syntax similar to GitHub Workflows to automate common tasks without long scripts.
 
 ## Tech Stack
 
-- TypeScript
-- Bun
-- Vitest
-- ESLint
-- Prettier
-- GitHub Actions
+- Language: TypeScript
+- Runtime: Bun
+- Testing: Vitest
+- Linting and formatting: ESLint + Prettier
+- CI: GitHub Actions
 
-## Project Goals
+## Repository Structure
 
-- Keep the codebase simple.
-- Prefer readability over cleverness.
-- Design for extensibility.
-- Minimize dependencies.
-- Write deterministic code.
+- `src/` - Source code. Each module owns a single domain.
+- `docs/` - Architecture diagrams, design documents.
+- `ai/` - Architecture rules for AI agents.
+- `.github/` - CI workflows, PR templates, CODEOWNERS.
 
-## Development Principles
+## Development Commands
 
-- Follow SOLID principles where appropriate.
-- Prefer composition over inheritance.
-- Avoid premature optimization.
-- Keep functions small and focused.
-- Favor immutable data when practical.
-- Use Screaming Architecture.
-- Implement DDD (Domain-Driven Design) and Clean Architecture.
-- Use the Dependency Inversion Principle.
-- Don't modify code that actually works if it has a abstraction you can use.
+- Install: `bun install`
+- Lint: `bun lint`
+- Lint fix: `bun lint:fix`
+- Format: `bun format`
+- Format check: `bun format:check`
+- Test all: `bun test`
+- Test single file: `bun test path/to/file.test.ts`
+- Test coverage: `bun test:coverage`
+- Build: `bun run build`
+- Commit: `bun run commit` (interactive, enforces conventional commits)
 
-## Code Style
+## Architecture Rules
 
-- Use strict TypeScript.
-- Avoid `any`.
-- Prefer explicit types on public APIs.
-- Use ES Modules.
-- Keep imports organized.
-- Follow ESLint and Prettier rules.
+- **Screaming Architecture**: Business logic lives at the top level. The codebase should reveal its intent, not its frameworks.
+- **Clean Architecture layers**: `domain` (business logic, zero external imports) → `application` (orchestration) → `infrastructure` (I/O, external services) → `presentation` (CLI, API).
+- **Dependency rule**: Domain never imports from infrastructure. Dependencies point inward.
+- **Dependency Injection**: Inject dependencies via interfaces. Never depend on concrete implementations in the domain.
+- **Inversion of Control**: The domain defines what it needs; the outer layers provide it.
+
+## Coding Conventions
+
+- TypeScript strict mode. No unnecessary `any`.
+- ES Modules only (`"type": "module"`).
+- Naming: kebab-case folders, PascalCase files/classes/interfaces, camelCase variables/functions/methods.
+- Use `import type` and `export type` for type-only imports/exports.
+- Use barrels only for highly-related modules.
+- Split modules into smaller ones. Keep files under ~300 lines.
+- Respect the strict tsconfig: `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`.
 
 ## Testing
 
-Every new feature should include tests.
-
-Run before submitting changes:
-
-```bash
-bun lint
-bun test
-```
-
-## Commits
-
-This repository follows Conventional Commits.
-
-Examples:
-
-```text
-feat(parser): add yaml parser
-fix(cli): improve error handling
-docs(readme): update installation guide
-```
-
-## Pull Requests
-
-Before creating a Pull Request:
-
-- Ensure all tests pass.
-- Run the linter.
-- Keep changes focused.
-- Avoid unrelated refactors.
-- Update documentation when necessary.
+- Test file lives next to source: `foo.ts` → `foo.test.ts`.
+- Use Fakes for abstractions.
+- Use Mocks for dependencies.
+- Run `bun test` before claiming done.
 
 ## Dependencies
 
-Before introducing a new dependency:
-
-- Prefer the standard library.
-- Consider Bun built-in APIs first.
+- Prefer Bun built-in APIs over external packages.
 - Keep the dependency tree small.
-- Justify why the dependency is required.
+- Justify why a new dependency is required before adding it.
 
-## Architecture
+## Security Boundaries
 
-Business logic should remain independent of:
+- Never commit secrets, API keys or tokens.
+- No force-push to main.
 
-- CLI
-- File system
-- External services
-- Runtime implementation
+## Generated and Restricted Files
 
-Keep modules loosely coupled.
+- `dist/` - Do not edit directly.
 
-## Documentation
+## Git Workflow
 
-Whenever a public API changes:
+- Conventional Commits: `feat(scope): description`.
+- Branch naming: `feat/`, `fix/`, `docs/`, `refactor/`, `test/`.
+- Use `bun run commit` for interactive commits (enforced by commitlint + husky).
+- Commits should be atomic and focused.
 
-- Update README if needed.
-- Update examples.
-- Update documentation comments.
+## Anti-patterns
 
-## AI Agent Guidelines
+- **Don't add abstractions prematurely.** Only introduce interfaces, factories, or patterns when there is a concrete second use case.
+- **Don't refactor working code** unless there is an existing abstraction to adopt or a clear bug to fix.
+- **Don't add dependencies** without checking if a Bun built-in or stdlib solution exists.
+- **Don't use `any`.** Prefer `unknown` and narrow with type guards.
+- **Don't skip tests.** Every new feature or bug fix must include tests.
+- **Don't create large files.** If a file exceeds ~300 lines, split it.
+- **Don't introduce frameworks** (Express, Nest, etc.) without explicit approval.
+- **Don't modify `dist/`, lock files, or generated code** by hand.
 
-When making changes:
+## Completion Checklist
 
-1. Understand the existing architecture first.
-2. Do not introduce unnecessary abstractions.
-3. Preserve backwards compatibility whenever possible.
-4. Do not remove features unless explicitly requested.
-5. Prefer improving existing code over rewriting it.
-6. Explain significant architectural decisions in Pull Requests.
+Before marking any task as completed:
 
-The primary objective is to keep FLX maintainable, predictable, and easy to extend.
+1. Tests pass (`bun test`).
+2. Linter passes (`bun lint`).
+3. Formatter passes (`bun format:check`).
+4. No unrelated refactors.
+5. Documentation updated if public API changed.
+
+## External References
+
+For detailed architecture rules: @ai/architecture.md
+For contributing guidelines: @CONTRIBUTING.md
+For security policy: @SECURITY.md

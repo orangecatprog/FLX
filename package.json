@@ -13,7 +13,9 @@
         "commit": "cz",
         "test": "vitest",
         "test:run": "vitest run",
-        "test:coverage": "vitest --coverage"
+        "test:coverage": "vitest --coverage",
+        "typecheck": "tsc --noEmit",
+        "build": "bun build src/index.ts --outdir dist"
     },
     "devDependencies": {
         "@commitlint/cli": "^21.2.1",
