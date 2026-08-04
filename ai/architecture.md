@@ -2,7 +2,7 @@
 
 ## Layer Structure
 
-```
+```text
 presentation/     →  CLI, API interfaces
 infrastructure/   →  I/O, external services, frameworks
 application/      →  Orchestration, use cases
@@ -13,7 +13,7 @@ domain/           →  Business logic, entities, rules
 
 Dependencies point inward ONLY. Domain NEVER imports from infrastructure.
 
-```
+```text
 domain ← application ← infrastructure ← presentation
 ```
 
@@ -23,7 +23,7 @@ domain ← application ← infrastructure ← presentation
 
 Each module owns a single domain. Files in `src/`:
 
-```
+```text
 src/
   domain/          # Business logic, zero external imports
   application/     # Orchestration, use cases

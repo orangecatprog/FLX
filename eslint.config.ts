@@ -46,4 +46,7 @@ export default defineConfig([
         extends: ["css/recommended"],
     },
     eslintConfigPrettier,
+    {
+        ignores: ["node_modules/", "dist/", "coverage/", "*.config.js"],
+    },
 ]);
