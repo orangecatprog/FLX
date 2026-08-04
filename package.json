@@ -20,7 +20,7 @@
         "@eslint/markdown": "^8.0.3",
         "@types/bun": "latest",
         "commitizen": "^4.3.2",
-        "cz-conventional-changelog": "^3.3.0",
+        "cz-git": "^1.13.1",
         "eslint": "^10.8.0",
         "eslint-config-prettier": "^10.1.8",
         "globals": "^17.9.0",
@@ -43,7 +43,7 @@
     },
     "config": {
         "commitizen": {
-            "path": "cz-conventional-changelog"
+            "path": "cz-git"
         }
     }
 }
