@@ -1,0 +1,48 @@
+# Auto detect text files and normalize line endings
+* text=auto eol=lf
+
+# Source code
+*.ts text
+*.tsx text
+*.js text
+*.jsx text
+*.mjs text
+*.cjs text
+*.json text
+*.jsonc text
+*.md text
+*.mdx text
+*.yml text
+*.yaml text
+*.toml text
+*.xml text
+*.html text
+*.css text
+*.scss text
+*.svg text
+*.gitignore text
+*.gitattributes text
+*.editorconfig text
+
+# Shell scripts
+*.sh text eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.7z binary
+*.tar binary
+*.woff binary
+*.woff2 binary
