@@ -3,8 +3,20 @@
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "scripts": {
+    "lint": "eslint --ext .ts,.js,.json,.md .",
+    "lint:fix": "eslint --fix --ext .ts,.js,.json,.md ."
+  },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@eslint/css": "^1.4.0",
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.0.1",
+    "@eslint/markdown": "^8.0.3",
+    "@types/bun": "latest",
+    "eslint": "^10.8.0",
+    "globals": "^17.9.0",
+    "jiti": "^2.7.0",
+    "typescript-eslint": "^8.66.0"
   },
   "peerDependencies": {
     "typescript": "^5"
