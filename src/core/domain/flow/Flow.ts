@@ -4,5 +4,5 @@ import type { Trigger } from "./trigger";
 export interface Flow {
     name: string;
     triggers: Record<string, Trigger>;
-    tasks: readonly Task[];
+    tasks: Record<string, Task>;
 }
