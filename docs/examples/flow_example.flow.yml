@@ -1,15 +1,12 @@
 name: Flow Example
 
 triggers:
-    - manual
+    manual:
+        with: {}
 
 tasks:
     start:
-        name: Start the flow
-
         steps:
-            - name: Say hello
-              print: Hello from FLX!
+            - print: Hello from FLX!
 
-            - name: Run tests
-              run: bun test
+            - run: bun test
