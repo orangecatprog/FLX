@@ -125,9 +125,6 @@ export class YamlParser implements Parser {
             case "ask":
                 return StepAction.ASK;
 
-            case "sub":
-                return StepAction.SUB;
-
             case "print":
                 return StepAction.PRINT;
 
