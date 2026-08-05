@@ -1,0 +1,12 @@
+name: Flow Example
+
+triggers:
+    manual:
+        with: {}
+
+tasks:
+    start:
+        steps:
+            - print: Hello from FLX!
+
+            - run: bun run test

@@ -61,26 +61,6 @@ domain ← application ← infrastructure ← presentation
 
 Domain defines interfaces (ports). Infrastructure implements them (adapters).
 
-## Module Structure
-
-Each module owns a single domain:
-
-```text
-src/
-  domain/
-    flow/
-      flow.ts           # Entity
-      flow-rules.ts     # Business rules
-      flow-types.ts     # Types and interfaces
-  application/
-    flow-executor.ts    # Use case
-  infrastructure/
-    yaml-parser.ts      # Adapter
-  presentation/
-    cli/
-      index.ts          # Entry point
-```
-
 ## Data Flow
 
 1. Presentation receives input (CLI args, API request)

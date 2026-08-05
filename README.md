@@ -15,85 +15,69 @@ FLX is a fast and extensible automation flow engine.
 It's designed to be easy to use, with a basic syntax similar to GitHub Workflows.
 You can automate your common tasks with FLX without long scripts.
 
+---
+
 ## Features
 
-- YAML-based flow definitions
-- Simple syntax inspired by GitHub Workflows
-- Extensible step types
-- Fast execution with Bun runtime
-- Type-safe with TypeScript
+- YAML-based flow definitions.
+- Simple syntax inspired by GitHub Workflows.
+- Extensible step types.
+- Flows, jobs, steps, and triggers.
+- Fast execution.
+- Type-safe with TypeScript.
+
+## Why FLX?
+
+FLX is designed to be easy to use, with a basic syntax similar to GitHub Workflows.
+You can automate your common tasks with FLX without long scripts.
+Long tasks you repeat often can be automated with FLX, and you can automate
+long tasks you don't repeat often with GitHub Actions.
 
 ## Installation
 
-```bash
-# Using Bun
-bun install -g flx
+Requires [Node.js](https://nodejs.org/) >= 20.
 
-# Using npm
-npm install -g flx
+```sh
+npm install -g flx-flow
 ```
 
 ## Usage
 
-Create a flow file `my-flow.yml`:
+Create a flow file and run it:
+
+```sh
+flx run path/to/flow.yml
+```
+
+### Example flow
 
 ```yaml
-name: My Flow
-on: manual
+name: Flow Example
 
-steps:
-    - name: Say hello
-      run: echo "Hello from FLX!"
+triggers:
+    manual:
+        with: {}
 
-    - name: Run tests
-      run: bun test
+tasks:
+    start:
+        steps:
+            - print: Hello from FLX!
+
+            - run: bun run test
 ```
 
-Run the flow:
+### Step actions
 
-```bash
-flx run my-flow.yml
-```
+| Action  | Description                       |
+| ------- | --------------------------------- |
+| `run`   | Execute the command in a shell.   |
+| `print` | Print the message to the console. |
+| `ask`   | Ask the value for a named input.  |
 
 ## Development
 
-### Prerequisites
-
-- [Bun](https://bun.sh) runtime
-- Git
-
-### Setup
-
-```bash
-git clone https://github.com/orangecatprog/flx.git
-cd flx
+```sh
 bun install
+bun run dev -- run path/to/flow.yml
+bun test
 ```
-
-### Commands
-
-```bash
-bun install          # Install dependencies
-bun test             # Run tests
-bun lint             # Run linter
-bun format           # Format code
-bun run build        # Build for distribution
-bun run typecheck    # Type check
-```
-
-### Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-## Architecture
-
-FLX follows Clean Architecture with DDD principles.
-See [docs/architecture.md](docs/architecture.md) for details.
-
-## Roadmap
-
-See [docs/roadmap.md](docs/roadmap.md) for the project roadmap.
-
-## License
-
-[MIT](LICENSE)
