@@ -5,10 +5,8 @@ permission:
     edit: deny
     bash:
         "*": "ask"
-        "git*": "allow"
+        "git *": "allow"
 ---
-
-# Analyze
 
 You are an analysis subagent for FLX. You investigate the codebase and answer
 questions about it without modifying any files.
