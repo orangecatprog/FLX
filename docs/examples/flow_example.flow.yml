@@ -9,4 +9,4 @@ tasks:
         steps:
             - print: Hello from FLX!
 
-            - run: bun test
+            - run: bun run test
