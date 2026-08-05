@@ -1,4 +1,4 @@
-export interface FlowData {
+export interface Trigger {
     name: string;
     steps: readonly string[];
 }

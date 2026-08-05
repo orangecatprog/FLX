@@ -1,0 +1,15 @@
+name: Flow Example
+
+triggers:
+    - manual
+
+tasks:
+    start:
+        name: Start the flow
+
+        steps:
+            - name: Say hello
+              print: Hello from FLX!
+
+            - name: Run tests
+              run: bun test
