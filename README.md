@@ -23,7 +23,7 @@ You can automate your common tasks with FLX without long scripts.
 - Simple syntax inspired by GitHub Workflows.
 - Extensible step types.
 - Flows, jobs, steps, and triggers.
-- Fast execution with Bun runtime.
+- Fast execution.
 - Type-safe with TypeScript.
 
 ## Why FLX?
@@ -32,3 +32,52 @@ FLX is designed to be easy to use, with a basic syntax similar to GitHub Workflo
 You can automate your common tasks with FLX without long scripts.
 Long tasks you repeat often can be automated with FLX, and you can automate
 long tasks you don't repeat often with GitHub Actions.
+
+## Installation
+
+Requires [Node.js](https://nodejs.org/) >= 20.
+
+```sh
+npm install -g flx-flow
+```
+
+## Usage
+
+Create a flow file and run it:
+
+```sh
+flx run path/to/flow.yml
+```
+
+### Example flow
+
+```yaml
+name: Flow Example
+
+triggers:
+    manual:
+        with: {}
+
+tasks:
+    start:
+        steps:
+            - print: Hello from FLX!
+
+            - run: bun run test
+```
+
+### Step actions
+
+| Action  | Description                       |
+| ------- | --------------------------------- |
+| `run`   | Execute the command in a shell.   |
+| `print` | Print the message to the console. |
+| `ask`   | Ask the value for a named input.  |
+
+## Development
+
+```sh
+bun install
+bun run dev -- run path/to/flow.yml
+bun test
+```
