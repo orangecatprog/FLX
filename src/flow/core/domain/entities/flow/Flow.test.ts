@@ -13,5 +13,8 @@ describe("Flow", () => {
         expect(flow.steps).toEqual([]);
     });
 
-    it("")
+    it("exposes steps as a readonly array", () => {
+        const flow = new Flow({ name: "My Flow", steps: ["build"] });
+        expect(flow.steps).toEqual(["build"]);
+    });
 });

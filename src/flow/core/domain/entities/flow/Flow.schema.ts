@@ -1,4 +1,4 @@
 export interface FlowData {
     name: string;
-    steps: readonly [];
+    steps: readonly string[];
 }

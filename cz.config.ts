@@ -3,5 +3,17 @@ import { defineConfig } from "cz-git";
 export default defineConfig({
     maxSubjectLength: 100,
     allowBreakingChanges: ["feat", "fix"],
-    scopes: ["git", "lint", "editor", "agents"],
+    scopes: [
+        "domain",
+        "application",
+        "infrastructure",
+        "presentation",
+        "cli",
+        "yaml",
+        "examples",
+        "docs",
+        "ci",
+        "config",
+        "test",
+    ],
 });
